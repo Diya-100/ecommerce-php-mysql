@@ -1,0 +1,27 @@
+# =====================================================================
+# uploads/.htaccess
+# Defense in depth: even though the application validates that uploaded
+# files are genuine images before saving them, this ensures that NOTHING
+# in this folder can ever be executed as a script, and only image types
+# can be served.
+# =====================================================================
+
+# Disable script execution in this folder (Apache 2.4+)
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>
+
+<FilesMatch "\.(php|php\d?|phtml|pl|py|cgi|sh|asp|aspx)$">
+    Require all denied
+</FilesMatch>
+
+# Only allow common image types to be served from this folder
+<FilesMatch "\.(?!(jpg|jpeg|png|webp|gif)$)([^.]+)$">
+    Require all denied
+</FilesMatch>
+
+Options -Indexes -ExecCGI
+AddType text/plain .php .phtml .pl .py .cgi .sh

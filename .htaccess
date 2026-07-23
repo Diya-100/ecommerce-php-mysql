@@ -1,0 +1,34 @@
+# =====================================================================
+# Root .htaccess - security hardening for Apache hosting (XionBD/cPanel)
+# =====================================================================
+
+# Never show directory listings
+Options -Indexes
+
+# Protect sensitive files from being downloaded directly
+<FilesMatch "\.(sql|md|log|env)$">
+    Require all denied
+</FilesMatch>
+
+<Files "database.sql">
+    Require all denied
+</Files>
+
+# Hide PHP version in response headers (if allowed by host)
+<IfModule mod_headers.c>
+    Header unset X-Powered-By
+</IfModule>
+
+# Force HTTPS if an SSL certificate is installed (uncomment after enabling SSL in cPanel)
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+#     RewriteCond %{HTTPS} off
+#     RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>
+
+# Default character set
+AddDefaultCharset UTF-8
+
+# Custom error pages (optional, uncomment and create these files if desired)
+# ErrorDocument 404 /404.php
+# ErrorDocument 500 /500.php
